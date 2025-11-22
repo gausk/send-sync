@@ -21,6 +21,10 @@ Any type that provide interior mutability is not sync
 
 Type that are sync but not send
 
+Raw const and mut pointers are not Send and not Sync.
+Basically if you are using raw pointers think carefully for thread safety.
+Hence, not implemented by default.
+
 MutexGuard<T> -> Ok to have a reference as you won't drop the Guard.
 
 
